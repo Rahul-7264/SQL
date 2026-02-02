@@ -1,0 +1,25 @@
+CREATE DATABASE FOREIGNKEY;
+USE FOREIGNKEY;
+CREATE TABLE dept(
+id INT PRIMARY KEY,
+name VARCHAR(50)
+);
+CREATE TABLE teacher(
+id INT PRIMARY KEY,
+name VARCHAR(50),
+dept_id INT,
+FOREIGN KEY (dept_id) REFERENCES dept(id)
+ON UPDATE CASCADE
+ON DELETE CASCADE
+);
+INSERT INTO dept VALUES
+(101,"english"),
+(102,"hindi");
+select *from dept;
+INSERT INTO teacher Values
+(101,"ADAM",101),
+(102,"mam",102);
+SELECT *FROM TEACHER;
+UPDATE dept 
+SET id=111
+where id=103;
